@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>CVON Fitness</title>
+  <!--
+    The page Stripe sends members to after checkout (?status=success or cancel) and after the
+    billing page (?status=billing). Its address goes in Supabase: Table Editor > app_settings >
+    stripe_return_url. A static page: no data, no scripts beyond reading ?status.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0B0B;
+      --card: #161513;
+      --border: #4A3F28;
+      --gold: #D4AF5A;
+      --text: #F5F2EA;
+      --text2: #C9C3B6;
+      --muted: #A39E93;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    main {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(135deg, #2A2316, var(--card));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .logo {
+      width: 64px; height: 64px; margin: 0 auto 20px;
+      border-radius: 50%; border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; color: var(--gold);
+    }
+    h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; margin: 0 0 12px; }
+    p { color: var(--text2); font-size: 16px; line-height: 1.5; margin: 0 0 12px; }
+    .steps { color: var(--muted); font-size: 14px; margin-top: 20px; }
+    .steps strong { color: var(--gold); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo" aria-hidden="true">CV</div>
+    <h1 id="title">You're in!</h1>
+    <p id="message">Go back to the CVON app. It unlocks in a few seconds.</p>
+    <p class="steps">Close this page and open the <strong>CVON</strong> app. If it still looks locked, pull down on the screen to check again.</p>
+  </main>
+  <script>
+    var status = new URLSearchParams(location.search).get('status');
+    var copy = {
+      success: ["You're in!", 'Go back to the CVON app. It unlocks in a few seconds.'],
+      cancel: ['No charge made', 'Checkout was closed before paying. Go back to the CVON app whenever you are ready.'],
+      billing: ['All set', 'Any changes you made are saved. Go back to the CVON app.']
+    }[status];
+    if (copy) {
+      document.getElementById('title').textContent = copy[0];
+      document.getElementById('message').textContent = copy[1];
+    }
+  </script>
+</body>
+</html>
